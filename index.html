@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1f">
+<meta name="description" content="Umidjon Norimmatov (@manfreyh) — Telegram bot, Mini App, veb-sayt va AI loyihalar portfeli.">
+<title>Portfolio · @manfreyh</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0a0f1f;--c:#111833;--bd:rgba(255,255,255,.14);--tx:#eef1fb;--mu:#9aa4c4;--a:#ffb547;--b:#8fb4ff;--gl-hi:rgba(255,255,255,.32);--gl-sh:rgba(0,0,0,.55);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{position:relative;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;overflow-x:clip;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+/* Liquid Glass fon nurlari */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(420px 320px at 14% 18%,rgba(255,181,71,.22),transparent 70%),radial-gradient(480px 360px at 86% 24%,rgba(143,180,255,.22),transparent 70%),radial-gradient(440px 340px at 52% 84%,rgba(120,220,255,.12),transparent 72%)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,a{touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+p,li{overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.w{width:min(1080px,calc(100% - 2.5rem));margin-inline:auto}
+section{padding:52px 0}
+h2{font-size:clamp(1.7rem,6.5vw,2.4rem);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--bd),transparent)}
+/* Liquid Glass umumiy qatlam */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -14px var(--gl-sh)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(16,24,52,.76),rgba(10,15,31,.66));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--bd);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),0 8px 24px -16px rgba(0,0,0,.7);padding-top:env(safe-area-inset-top)}
+.hd{display:flex;align-items:center;gap:10px;min-height:64px}
+.logo{font-weight:700;color:var(--a);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg{display:flex;margin-left:auto;padding:3px;border-radius:14px}
+.lg button{min-width:44px;min-height:40px;border-radius:11px;font-weight:600;font-size:.9rem;color:var(--mu);transition:background .2s,color .2s,transform .15s,box-shadow .2s}
+.lg button[aria-pressed=true]{background:linear-gradient(155deg,rgba(255,205,115,.96),rgba(255,165,40,.86));color:#1a1204;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 16px -6px rgba(255,181,71,.6)}
+.bg{display:grid;place-content:center;width:44px;height:44px;border-radius:12px}
+.bg i{display:block;width:18px;height:2px;margin:3px 0;background:currentColor;border-radius:2px}
+.nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;padding:6px 20px 14px;background:rgba(12,18,38,.92);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border-bottom:1px solid var(--bd);box-shadow:0 18px 34px -14px rgba(0,0,0,.75)}
+.nav.o{display:flex;animation:up .3s backwards}
+.nav a{display:flex;align-items:center;min-height:52px;font-weight:600;border-bottom:1px solid var(--bd)}
+.nav a:last-child{border:0}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font-weight:600;transition:transform .15s,border-color .25s,background .25s,box-shadow .25s}
+.btn.p{background:linear-gradient(155deg,rgba(255,205,115,.96),rgba(255,165,40,.86));color:#1a1204;border-color:rgba(255,235,190,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px -10px rgba(255,181,71,.55)}
+.btn:active,.chip:active,.card:active,.lg button:active{transform:scale(.97)}
+/* hero */
+.hero{display:grid;gap:30px;align-items:center;padding:30px 0 36px}
+.av{position:relative;isolation:isolate;width:min(64vw,260px);aspect-ratio:4/5;margin:0 auto}
+.av::before{content:"";position:absolute;inset:-14px;z-index:-2;border-radius:999px 999px 28px 28px;background:var(--a);filter:blur(46px);opacity:.22;animation:fl 8s ease-in-out infinite}
+.av::after{content:"";position:absolute;inset:0;z-index:-1;transform:translate(10px,10px);border:1.5px solid rgba(255,181,71,.65);border-radius:999px 999px 24px 24px;opacity:.65}
+.vi{position:relative;height:100%;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--c);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 34px -16px rgba(0,0,0,.7)}
+.vi svg,.vi img{position:absolute;inset:0;width:100%;height:100%}
+.vi img{object-fit:cover;object-position:var(--pos,50% 12%)}
+.vi::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,15,31,.92),transparent 46%),radial-gradient(110% 80% at 50% 28%,transparent 52%,rgba(10,15,31,.75))}
+.vi figcaption{position:absolute;z-index:1;left:0;right:0;bottom:16px;text-align:center;font-size:.9rem;color:var(--a);font-weight:600}
+.tag{color:var(--mu)}
+h1{font-size:clamp(2.3rem,10.5vw,4rem);margin:2px 0 8px}
+.role{font-size:1.1rem;color:var(--a);font-weight:600}
+.ab{color:var(--mu);margin:14px 0 22px;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 100%}
+/* timeline */
+.tl{list-style:none;padding:0 0 0 20px;border-left:2px solid var(--bd);display:grid;gap:16px}
+.tl li{position:relative;padding:18px 20px;border-radius:16px}
+.tl li::before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px rgba(255,181,71,.2)}
+.tl time{font-size:.85rem;font-weight:700;color:var(--a)}
+.tl h3{font-size:1.2rem;margin:2px 0}
+.m{color:var(--b);font-weight:600}
+.tl p:last-child,.card p{color:var(--mu)}
+/* grids & cards */
+.g{display:grid;gap:14px}
+.pj{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.chip[aria-pressed=true]{background:linear-gradient(155deg,rgba(255,205,115,.96),rgba(255,165,40,.86));color:#1a1204;border-color:rgba(255,235,190,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px -8px rgba(255,181,71,.5)}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;transition:transform .25s,border-color .3s,box-shadow .3s}
+/* Liquid Glass yuqori yaltirashi */
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:46%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.11),transparent)}
+.card h3{font-size:1.3rem}
+.k{font-size:.85rem;color:var(--a);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.8rem;padding:3px 10px;border-radius:99px;background:rgba(143,180,255,.14);border:1px solid rgba(143,180,255,.18);color:#c3d4ff}
+.go{margin-top:auto;padding-top:4px;color:var(--a)}
+.pr{font-size:1.5rem;font-weight:700;color:var(--a);font-family:Georgia,serif}
+.plan ul{list-style:none;padding:0;display:grid;gap:6px;color:var(--mu);font-size:.95rem;margin-bottom:6px}
+.plan li::before{content:"✓";color:var(--a);margin-right:8px}
+.nt{font-size:.85rem;color:#ffd58a;border-left:2px solid #ffd58a;padding-left:10px;margin-bottom:6px}
+.plan .btn{margin-top:auto}
+@media(hover:hover){
+  .btn:hover{border-color:rgba(255,215,140,.5)}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,215,140,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 18px 38px -16px rgba(255,181,71,.38)}
+  .chip:hover{border-color:rgba(255,215,140,.5)}
+}
+/* contact */
+.ct{display:grid;gap:18px}
+.cs{color:var(--mu);margin-bottom:16px;max-width:46ch}
+#links{display:flex;flex-wrap:wrap;gap:10px}
+.fm{display:grid;gap:14px;padding:20px;border-radius:18px}
+label{display:grid;gap:6px;font-size:.9rem;color:var(--mu)}
+select,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(10,15,31,.68);color:var(--tx);font:inherit;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+footer{padding:26px 0 34px;color:var(--mu);text-align:center;font-size:.9rem;border-top:1px solid var(--bd)}
+/* Mobil qurilmalarda blur yukini yumshatish */
+@media(max-width:420px){
+  .card,.fm,.tl li{backdrop-filter:blur(12px) saturate(135%);-webkit-backdrop-filter:blur(12px) saturate(135%)}
+}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.rv{opacity:0}
+.st,.rv.in{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
+.rv.in{opacity:1}
+@media(min-width:560px){.cta .btn{flex:0 0 auto}}
+@media(min-width:820px){
+.bg{display:none}
+.nav{position:static;display:flex;flex-direction:row;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin-left:auto}
+.nav a{min-height:44px;padding:0 14px;border:0;color:var(--mu);transition:color .2s}
+.nav a:hover{color:var(--a)}
+.lg{margin-left:0}
+.hero{grid-template-columns:1.15fr .85fr;gap:56px;padding:64px 0}
+.av{order:2;width:min(100%,340px);margin-inline:auto 0}
+.ct{grid-template-columns:1fr 1fr;align-items:start}
+section{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+<a class="logo" id="logo" href="#about"></a>
+<nav class="nav" id="nav"><a href="#edu-s" data-t="edu"></a><a href="#work" data-t="work"></a><a href="#pricing" data-t="price"></a><a href="#contact" data-t="contact"></a></nav>
+<div class="lg glass" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<button class="bg glass" id="bg" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</div></header>
+
+<main>
+<section id="about" class="hero w">
+<figure class="av st" id="av" style="--i:0"><div class="vi">
+<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M40 20a15 15 0 1 0 0 30 15 15 0 0 0 0-30zM6 100c0-26 14-38 34-38s34 12 34 38z" fill="#1b2347"/></svg>
+<img alt="" width="520" height="650" decoding="async">
+<figcaption id="hdl"></figcaption></div></figure>
+<div>
+<p class="st tag" style="--i:1" data-t="hi"></p>
+<h1 class="st" style="--i:2" id="nm"></h1>
+<p class="st role" style="--i:3" id="rl"></p>
+<p class="st ab" style="--i:4" id="ab"></p>
+<div class="st cta" style="--i:5"><a class="btn glass p" href="#work" data-t="b1"></a><a class="btn glass" href="#pricing" data-t="price"></a><a class="btn glass" href="#contact" data-t="b3"></a></div>
+</div>
+</section>
+
+<section id="edu-s" class="w"><h2 class="rv" data-t="edu"></h2><ol class="tl" id="edu"></ol></section>
+
+<section id="work" class="w"><h2 class="rv" data-t="work"></h2><div class="chips rv" id="cats"></div><div class="g pj" id="cards"></div></section>
+
+<section id="pricing" class="w"><h2 class="rv" data-t="price"></h2><div class="g pl" id="plans"></div></section>
+
+<section id="contact" class="w"><h2 class="rv" data-t="contact"></h2>
+<div class="ct rv"><div><p class="cs" data-t="cs"></p><div id="links"></div></div>
+<div class="fm glass"><label><span data-t="svc"></span><select id="sv"></select></label>
+<label><span data-t="msg"></span><textarea id="msg" rows="3"></textarea></label>
+<button class="btn glass p" id="send" data-t="send"></button></div></div>
+</section>
+</main>
+<footer><div class="w" id="ft"></div></footer>
+
+<!-- ============ MA’LUMOTLAR / DATA / ДАННЫЕ ============ -->
+<script>
+const D={
+langs:["uz","en","ru"],
+profile:{
+  name:"Norimmatov Umidjon",
+  handle:"@manfreyh",
+  avatar:"images/IMG_0163.jpg",
+  avatarPos:"50% 15%",
+  role:{
+    uz:"Dasturchi · Telegram bot, Mini App va veb-ilovalar yaratuvchi",
+    en:"Developer · Telegram Bots, Mini Apps & Web Applications",
+    ru:"Разработчик · Telegram-боты, Mini App и веб-приложения"
+  },
+  about:{
+    uz:"Samarqandda yashayman va ishlayman. G‘oyalarni amaliy mahsulotlarga aylantiraman: Telegram botlar, Mini App’lar, veb-saytlar va AI integratsiyalar. Yuzim to‘liq ko‘rinmasligi mumkin, lekin qilgan ishlarim natijasi aniq va ishonchli.",
+    en:"Based in Samarkand, I turn ideas into working products: Telegram bots, Mini Apps, websites and AI integrations. My face is only half shown, while my delivered work speaks clearly.",
+    ru:"Живу и работаю в Самарканде. Воплощаю идеи в рабочие продукты: Telegram-боты, Mini App, сайты и AI-интеграции. Лицо видно лишь наполовину, а результаты говорят сами за себя."
+  }
+},
+contact:{
+  telegram:"manfreyh",
+  links:[
+    {n:"Telegram (@manfreyh)",u:"https://t.me/manfreyh"},
+    {n:"GitHub",u:"https://github.com/norimmatov"},
+    {n:"Tel: +998 88 516 08 10",u:"tel:+998885160810"},
+    {n:"Email: norimmatovumidjon00@gmail.com",u:"mailto:norimmatovumidjon00@gmail.com"}
+  ]
+},
+edu:[
+  {
+    y:"2014 – 2025",
+    inst:{
+      uz:"15-umumiy o‘rta maktab",
+      en:"Secondary School No. 15",
+      ru:"Средняя общеобразовательная школа № 15"
+    },
+    field:{
+      uz:"1–11-sinflar, umumiy o‘rta ta’lim",
+      en:"Grades 1–11, general secondary education",
+      ru:"1–11 классы, общее среднее образование"
+    },
+    note:{
+      uz:"Maktab bosqichini to‘liq tamomlaganman.",
+      en:"Completed full secondary school education.",
+      ru:"Полностью окончил школу."
+    }
+  },
+  {
+    y:{uz:"2025 – hozir",en:"2025 – present",ru:"2025 – наст. время"},
+    inst:{
+      uz:"Samarqand davlat universiteti (SamDU)",
+      en:"Samarkand State University (SamSU)",
+      ru:"Самаркандский государственный университет (СамГУ)"
+    },
+    field:{
+      uz:"Axborot tizimlari va texnologiyalari (bakalavriat)",
+      en:"Information Systems and Technologies (Bachelor’s)",
+      ru:"Информационные системы и технологии (бакалавриат)"
+    },
+    note:{
+      uz:"Dasturlash, ma’lumotlar bazasi, kompyuter tarmoqlari va amaliy loyihalar ustida ishlayman.",
+      en:"Studying programming, databases, computer networks and building practical projects.",
+      ru:"Изучаю программирование, базы данных, компьютерные сети и создаю практические проекты."
+    }
+  }
+],
+projects:[
+  {
+    cat:"web",
+    name:"Taskin · Tozalash xizmati",
+    url:"https://taskin-xgcx.onrender.com/",
+    tags:["Web App","Service","Responsive"],
+    desc:{
+      uz:"Tozalash xizmati uchun yaratilgan veb-ilova va xizmatlar platformasi.",
+      en:"Web platform presenting cleaning services and customer requests.",
+      ru:"Веб-платформа клининговых услуг и заявок для клиентов."
+    }
+  },
+  {
+    cat:"mini",
+    name:"Taxmon · Erkaklar kiyimlari",
+    url:"https://taxmon.onrender.com/",
+    tags:["E-Commerce","Mini App","Catalog"],
+    desc:{
+      uz:"Erkaklar kiyimlari do‘koni uchun veb va Mini App ko‘rinishidagi savdo loyihasi.",
+      en:"Men’s clothing store web and Mini App storefront.",
+      ru:"Веб-витрина и Mini App для магазина мужской одежды."
+    }
+  },
+  {
+    cat:"mini",
+    name:"Annur · Atir do‘koni",
+    url:"https://annur-parfume.onrender.com/",
+    tags:["Perfumery","Catalog","Web / Mini App"],
+    desc:{
+      uz:"Atirlar katalogi va mahsulotlarni qulay ko‘rishga mo‘ljallangan do‘kon loyihasi.",
+      en:"Perfume store catalog and product showcase application.",
+      ru:"Каталог и витрина парфюмерного магазина."
+    }
+  }
+],
+plans:[
+  {
+    id:"bot",
+    price:500000,
+    name:{uz:"Telegram bot yaratish",en:"Telegram bot",ru:"Telegram-бот"},
+    term:{uz:"3–7 kun",en:"3–7 days",ru:"3–7 дней"},
+    feats:{
+      uz:["Bozor o‘rtachasidan qulay narx","Menyu, buyruqlar va buyurtma oqimi","Ma’lumotlar bazasi va asosiy sozlash"],
+      en:["Below market average rate","Menus, commands and order flow","Database and core setup"],
+      ru:["Цена ниже средней по рынку","Меню, команды и поток заявок","База данных и базовая настройка"]
+    }
+  },
+  {
+    id:"web",
+    price:1000000,
+    name:{uz:"Veb-sayt yaratish",en:"Website",ru:"Сайт"},
+    term:{uz:"7–14 kun",en:"7–14 days",ru:"7–14 дней"},
+    feats:{
+      uz:["Mobile-first responsiv dizayn","Domen va bepul hostingga ulash","Tez yuklanish va toza tuzilma"],
+      en:["Mobile-first responsive design","Domain and free hosting setup","Fast loading and clean structure"],
+      ru:["Mobile-first адаптивный дизайн","Подключение домена и бесплатного хостинга","Быстрая загрузка и чистая структура"]
+    }
+  },
+  {
+    id:"mini",
+    price:1500000,
+    name:{uz:"Telegram Mini App yaratish",en:"Telegram Mini App",ru:"Telegram Mini App"},
+    term:{uz:"10–21 kun",en:"10–21 days",ru:"10–21 день"},
+    feats:{
+      uz:["Telegram ichida ishlovchi interfeys","Katalog, savat yoki foydalanuvchi kabineti","Bot bilan bog‘lash"],
+      en:["In-Telegram interface","Catalog, cart or user flow","Bot integration"],
+      ru:["Интерфейс внутри Telegram","Каталог, корзина или сценарии пользователей","Интеграция с ботом"]
+    }
+  },
+  {
+    id:"ai",
+    price:2200000,
+    name:{uz:"AI qo‘shilgan loyiha",en:"AI-powered project",ru:"Проект с AI"},
+    term:{uz:"14–30 kun",en:"14–30 days",ru:"14–30 дней"},
+    feats:{
+      uz:["AI javob/avtomatlashtirish mantiqi","Prompt va bilim bazasi sozlash","Sinov va ishga tushirish"],
+      en:["AI response/automation logic","Prompt and knowledge base setup","Testing and launch"],
+      ru:["Логика AI-ответов и автоматизации","Настройка промптов и базы знаний","Тестирование и запуск"]
+    },
+    note:{
+      uz:"AI API so‘rov/token xarajatlari alohida, mijoz hisobidan qoplanadi.",
+      en:"AI API token/usage costs are billed separately by the client.",
+      ru:"Расходы на AI API оплачиваются отдельно со стороны клиента."
+    }
+  }
+],
+cats:["all","bot","mini","web","ai"],
+ui:{
+ edu:{uz:"Ta’lim",en:"Education",ru:"Образование"},
+ work:{uz:"Loyihalar",en:"Projects",ru:"Проекты"},
+ price:{uz:"Narxlar",en:"Pricing",ru:"Цены"},
+ contact:{uz:"Aloqa",en:"Contact",ru:"Контакты"},
+ hi:{uz:"Salom, men",en:"Hi, I’m",ru:"Привет, я"},
+ b1:{uz:"Loyihalarni ko‘rish",en:"View projects",ru:"Смотреть проекты"},
+ b3:{uz:"Bog‘lanish",en:"Get in touch",ru:"Связаться"},
+ f_all:{uz:"Barchasi",en:"All",ru:"Все"},
+ f_bot:{uz:"Botlar",en:"Bots",ru:"Боты"},
+ f_mini:{uz:"Mini App",en:"Mini App",ru:"Mini App"},
+ f_web:{uz:"Veb-sayt",en:"Websites",ru:"Сайты"},
+ f_ai:{uz:"AI",en:"AI",ru:"AI"},
+ open:{uz:"Ochish",en:"Open",ru:"Открыть"},
+ order:{uz:"Buyurtma berish",en:"Order now",ru:"Заказать"},
+ term:{uz:"Muddat",en:"Timeline",ru:"Срок"},
+ svc:{uz:"Xizmatni tanlang",en:"Choose a service",ru:"Выберите услугу"},
+ msg:{uz:"Qisqa xabar (ixtiyoriy)",en:"Short message (optional)",ru:"Короткое сообщение (необязательно)"},
+ send:{uz:"Telegram orqali yozish",en:"Write on Telegram",ru:"Написать в Telegram"},
+ hello:{uz:"Salom! Menga kerak:",en:"Hi! I need:",ru:"Здравствуйте! Мне нужно:"},
+ cs:{uz:"Loyihangiz haqida yozing — Telegram, GitHub yoki telefon orqali tez bog‘lanamiz.",en:"Share your project idea — reach out via Telegram, GitHub or phone.",ru:"Напишите о задаче — свяжемся через Telegram, GitHub или по телефону."},
+ menu:{uz:"Menyu",en:"Menu",ru:"Меню"},
+ foot:{uz:"Barcha huquqlar himoyalangan.",en:"All rights reserved.",ru:"Все права защищены."},
+ pf:{uz:p=>p+" so‘mdan",en:p=>"from "+p+" UZS",ru:p=>"от "+p+" сум"}
+}
+};
+</script>
+
+<!-- ============ MANTIQ / LOGIC ============ -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=D.profile,C=D.contact;
+let lang="uz",cat="all",first=true;
+try{const s=localStorage.getItem("lang");if(D.langs.includes(s))lang=s}catch(e){}
+const L=v=>typeof v=="string"?v:v[lang],T=k=>D.ui[k][lang];
+const N=p=>String(p).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+
+function cards(){
+  const r=first?"rv":"rv in";
+  $("#cards").innerHTML=D.projects.filter(p=>cat=="all"||p.cat==cat).map((p,i)=>
+   `<a class="card glass ${r}" style="--i:${i}" href="${p.url}" target="_blank" rel="noopener noreferrer"><span class="k">${T("f_"+p.cat)}</span><h3>${p.name}</h3><p>${L(p.desc)}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div><b class="go">${T("open")} ↗</b></a>`).join("");
+}
+
+function render(){
+  const r=first?"rv":"rv in";
+  document.documentElement.lang=lang;
+  document.title=P.name+" · "+L(P.role);
+  $$("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+  $$(".lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
+  $("#bg").setAttribute("aria-label",T("menu"));
+  $("#logo").textContent=P.handle;$("#hdl").textContent=P.handle;
+  $("#nm").textContent=P.name;$("#rl").textContent=L(P.role);$("#ab").textContent=L(P.about);
+  $("#edu").innerHTML=D.edu.map((e,i)=>`<li class="glass ${r}" style="--i:${i}"><time>${L(e.y)}</time><h3>${L(e.inst)}</h3><p class="m">${L(e.field)}</p><p>${L(e.note)}</p></li>`).join("");
+  $("#cats").innerHTML=D.cats.map(c=>`<button class="chip glass" data-c="${c}" aria-pressed="${c==cat}">${T("f_"+c)}</button>`).join("");
+  cards();
+  $("#plans").innerHTML=D.plans.map((p,i)=>`<article class="card glass plan ${r}" style="--i:${i}"><h3>${L(p.name)}</h3><p class="pr">${T("pf")(N(p.price))}</p><p class="m">${T("term")}: ${L(p.term)}</p><ul>${L(p.feats).map(f=>`<li>${f}</li>`).join("")}</ul>${p.note?`<p class="nt">${L(p.note)}</p>`:""}<button class="btn glass p" data-p="${p.id}">${T("order")}</button></article>`).join("");
+  const sv=$("#sv"),cur=sv.value||D.plans[0].id;
+  sv.innerHTML=D.plans.map(p=>`<option value="${p.id}">${L(p.name)} · ${T("pf")(N(p.price))}</option>`).join("");
+  sv.value=cur;
+  $("#links").innerHTML=C.links.map(l=>`<a class="btn glass" href="${l.u}"${/^https?:/.test(l.u)?' target="_blank" rel="noopener noreferrer"':""}>${l.n} ↗</a>`).join("");
+  $("#ft").textContent="© "+new Date().getFullYear()+" "+P.name+". "+T("foot");
+}
+
+const im=$("#av img");im.onerror=()=>im.remove();im.alt=P.name;im.src=P.avatar;
+$("#av").style.setProperty("--pos",P.avatarPos);
+
+$(".lg").onclick=e=>{
+  const l=e.target.closest("button")?.dataset.l;
+  if(l&&l!=lang){lang=l;try{localStorage.setItem("lang",l)}catch(x){}render()}
+};
+$("#cats").onclick=e=>{
+  const c=e.target.closest("button")?.dataset.c;if(!c)return;
+  cat=c;$$("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));cards();
+};
+$("#plans").onclick=e=>{
+  const b=e.target.closest("[data-p]");if(!b)return;
+  $("#sv").value=b.dataset.p;$("#contact").scrollIntoView();
+};
+$("#send").onclick=()=>{
+  const p=D.plans.find(x=>x.id==$("#sv").value),m=$("#msg").value.trim();
+  window.open("https://t.me/"+C.telegram+"?text="+encodeURIComponent(T("hello")+" "+L(p.name)+". "+m),"_blank","noopener,noreferrer");
+};
+const nav=$("#nav"),bg=$("#bg");
+const menu=o=>{nav.classList.toggle("o",o);bg.setAttribute("aria-expanded",o)};
+bg.onclick=()=>menu(!nav.classList.contains("o"));
+nav.onclick=e=>{if(e.target.closest("a"))menu(false)};
+
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08}):null;
+render();first=false;
+$$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
+</script>
+</body>
+</html>
