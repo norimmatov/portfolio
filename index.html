@@ -24,6 +24,7 @@
   --b:#78a9ff;
   --gl-hi:rgba(255,255,255,.34);
   --gl-sh:rgba(0,0,0,.65);
+  --sp:0;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0}
@@ -38,7 +39,7 @@ body{
   padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-tap-highlight-color:transparent;
 }
-/* 3D Canvas sahna (orqa fonda aylanuvchi 3D geometriya) */
+/* Scroll-driven 3D Canvas */
 #bg3d{
   position:fixed;
   inset:0;
@@ -54,10 +55,22 @@ body::before{
   z-index:-3;
   pointer-events:none;
   background:
-    radial-gradient(460px 340px at 14% 18%,rgba(255,181,71,.2),transparent 70%),
-    radial-gradient(500px 380px at 86% 24%,rgba(120,169,255,.22),transparent 70%),
-    radial-gradient(460px 360px at 50% 86%,rgba(110,231,255,.11),transparent 72%);
+    radial-gradient(480px 360px at calc(14% + var(--sp) * 35%) calc(18% + var(--sp) * 25%),rgba(255,181,71,.22),transparent 70%),
+    radial-gradient(520px 380px at calc(86% - var(--sp) * 35%) calc(24% + var(--sp) * 30%),rgba(120,169,255,.24),transparent 70%),
+    radial-gradient(460px 360px at 50% calc(86% - var(--sp) * 25%),rgba(110,231,255,.13),transparent 72%);
+  transition:background .15s linear;
 }
+/* Sahifa oxiriga yetganda yoqimli yorug'lik chaqnashi */
+.pulse-overlay{
+  position:fixed;
+  inset:0;
+  z-index:15;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,181,71,.18),rgba(120,169,255,.1) 45%,transparent 72%);
+  transition:opacity .7s ease;
+}
+.pulse-overlay.show{opacity:1}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,a{touch-action:manipulation}
@@ -82,7 +95,7 @@ h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--bd
     0 16px 34px -16px var(--gl-sh);
 }
 
-/* Header */
+/* Header + Scroll progress */
 header{
   position:sticky;
   top:0;
@@ -93,6 +106,16 @@ header{
   border-bottom:1px solid var(--bd);
   box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),0 10px 26px -16px rgba(0,0,0,.75);
   padding-top:env(safe-area-inset-top);
+}
+.scroll-bar{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  height:2px;
+  width:calc(var(--sp) * 100%);
+  background:linear-gradient(90deg,var(--b),var(--a));
+  box-shadow:0 0 10px rgba(255,181,71,.7);
+  pointer-events:none;
 }
 .hd{display:flex;align-items:center;gap:10px;min-height:64px}
 .logo{font-weight:700;color:var(--a);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -105,6 +128,19 @@ header{
 .nav.o{display:flex;animation:up .3s backwards}
 .nav a{display:flex;align-items:center;min-height:52px;font-weight:600;border-bottom:1px solid var(--bd)}
 .nav a:last-child{border:0}
+
+/* Scroll sahna holati (kichik shisha ko'rsatkich) */
+.scroll-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  color:var(--mu);
+  margin-bottom:12px;
+}
+.scroll-badge b{color:var(--a);font-weight:700}
 
 /* 3D Buttons */
 .btn{
@@ -128,7 +164,7 @@ header{
 .btn:active,.chip:active,.lg button:active{transform:scale(.96) translateZ(-4px)}
 
 /* Hero 3D Stage */
-.hero{display:grid;gap:32px;align-items:center;padding:34px 0 40px;perspective:1100px}
+.hero{display:grid;gap:32px;align-items:center;padding:30px 0 40px;perspective:1100px}
 .av{
   position:relative;
   isolation:isolate;
@@ -149,7 +185,6 @@ header{
   transform:translateZ(-30px);
   animation:fl 7s ease-in-out infinite;
 }
-/* 3D suzuvchi orqa ramka */
 .av::after{
   content:"";
   position:absolute;
@@ -160,7 +195,6 @@ header{
   border-radius:999px 999px 24px 24px;
   box-shadow:0 18px 34px -18px rgba(255,181,71,.45);
 }
-/* 3D orbital halqa */
 .orbit{
   position:absolute;
   inset:-18px;
@@ -235,7 +269,6 @@ h1{font-size:clamp(2.3rem,10.5vw,4rem);margin:2px 0 8px;text-shadow:0 8px 28px r
   transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transition:transform .18s ease-out,border-color .3s,box-shadow .3s;
 }
-/* Kursor bilan harakatlanuvchi shisha yaltirashi */
 .card::before{
   content:"";
   position:absolute;
@@ -295,19 +328,23 @@ footer{padding:26px 0 34px;color:var(--mu);text-align:center;font-size:.9rem;bor
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1}
-  #bg3d{display:none}
+  #bg3d,.pulse-overlay{display:none}
 }
 </style>
 </head>
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="pulse-overlay" id="pulse" aria-hidden="true"></div>
 
-<header><div class="w hd">
-<a class="logo" id="logo" href="#about"></a>
-<nav class="nav" id="nav"><a href="#edu-s" data-t="edu"></a><a href="#work" data-t="work"></a><a href="#pricing" data-t="price"></a><a href="#contact" data-t="contact"></a></nav>
-<div class="lg glass" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
-<button class="bg glass" id="bg" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-</div></header>
+<header>
+  <div class="w hd">
+    <a class="logo" id="logo" href="#about"></a>
+    <nav class="nav" id="nav"><a href="#edu-s" data-t="edu"></a><a href="#work" data-t="work"></a><a href="#pricing" data-t="price"></a><a href="#contact" data-t="contact"></a></nav>
+    <div class="lg glass" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+    <button class="bg glass" id="bg" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </div>
+  <div class="scroll-bar" aria-hidden="true"></div>
+</header>
 
 <main>
 <section id="about" class="hero w">
@@ -320,6 +357,7 @@ footer{padding:26px 0 34px;color:var(--mu);text-align:center;font-size:.9rem;bor
   </div>
 </figure>
 <div>
+<div class="scroll-badge glass st" style="--i:1"><span data-t="sc_lbl"></span><b id="sc_pct">0%</b></div>
 <p class="st tag" style="--i:1" data-t="hi"></p>
 <h1 class="st" style="--i:2" id="nm"></h1>
 <p class="st role" style="--i:3" id="rl"></p>
@@ -461,6 +499,7 @@ ui:{
  price:{uz:"Narxlar",en:"Pricing",ru:"Цены"},
  contact:{uz:"Aloqa",en:"Contact",ru:"Контакты"},
  hi:{uz:"Salom, men",en:"Hi, I’m",ru:"Привет, я"},
+ sc_lbl:{uz:"3D sahna:",en:"3D scene:",ru:"3D сцена:"},
  b1:{uz:"Loyihalarni ko‘rish",en:"View projects",ru:"Смотреть проекты"},
  b3:{uz:"Bog‘lanish",en:"Get in touch",ru:"Связаться"},
  f_all:{uz:"Barchasi",en:"All",ru:"Все"},
@@ -486,7 +525,7 @@ ui:{
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=D.profile,C=D.contact;
-let lang="uz",cat="all",first=true;
+let lang="uz",cat="all",first=true,scrollP=0,celebrated=false;
 try{const s=localStorage.getItem("lang");if(D.langs.includes(s))lang=s}catch(e){}
 const L=v=>typeof v=="string"?v:v[lang],T=k=>D.ui[k][lang];
 const N=p=>String(p).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
@@ -524,6 +563,7 @@ function render(){
   document.documentElement.lang=lang;
   document.title="aidevmaster — "+P.name+" | "+L(P.role);
   $$("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+  $("#sc_pct").textContent=Math.round(scrollP*100)+"%";
   $$(".lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
   $("#bg").setAttribute("aria-label",T("menu"));
   $("#logo").textContent="aidevmaster · "+P.handle;
@@ -544,7 +584,6 @@ function render(){
 const im=$("#av img");im.onerror=()=>im.remove();im.alt=P.name;im.src=P.avatar;
 $("#av").style.setProperty("--pos",P.avatarPos);
 
-/* Hero Avatar 3D harakat */
 const av=$("#av");
 window.addEventListener("pointermove",e=>{
   if(e.pointerType!=="mouse")return;
@@ -578,11 +617,28 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 render();first=false;
 $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
 
-/* Sof 60fps 3D Icosahedron + Orbital nuqtalar (tashqi kutubxonasiz) */
+/* Scroll progress + 3D sahna boshqaruvi */
+const pulse=$("#pulse");
+function updateScroll(){
+  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  scrollP=Math.min(1,Math.max(0,window.scrollY/max));
+  document.documentElement.style.setProperty("--sp",scrollP.toFixed(4));
+  const pct=$("#sc_pct");
+  if(pct)pct.textContent=Math.round(scrollP*100)+"%";
+  if(scrollP>=.92&&!celebrated&&pulse){
+    celebrated=true;
+    pulse.classList.add("show");
+    setTimeout(()=>pulse.classList.remove("show"),1100);
+  }
+}
+window.addEventListener("scroll",updateScroll,{passive:true});
+updateScroll();
+
+/* Scroll-driven 3D sahna (0% -> 100% bo'ylab buriladi va o'zgaradi) */
 (()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cv=$("#bg3d"),ctx=cv.getContext("2d");
-  let w=0,h=0,dpr=1,mx=0,my=0,sc=0;
+  let w=0,h=0,dpr=1,mx=0,my=0;
   const resize=()=>{
     dpr=Math.min(window.devicePixelRatio||1,1.75);
     w=cv.width=Math.floor(window.innerWidth*dpr);
@@ -591,16 +647,15 @@ $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
   resize();
   window.addEventListener("resize",resize,{passive:true});
   window.addEventListener("pointermove",e=>{
-    mx=(e.clientX/window.innerWidth-.5)*1.2;
-    my=(e.clientY/window.innerHeight-.5)*1.2;
+    mx=(e.clientX/window.innerWidth-.5)*1.1;
+    my=(e.clientY/window.innerHeight-.5)*1.1;
   },{passive:true});
-  window.addEventListener("scroll",()=>{sc=window.scrollY*.0015},{passive:true});
 
-  const t=(1+Math.sqrt(5))/2;
+  const phi=(1+Math.sqrt(5))/2;
   const raw=[
-    [-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],
-    [0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],
-    [t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]
+    [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],
+    [0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],
+    [phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
   ].map(v=>{const l=Math.hypot(...v);return v.map(n=>n/l)});
 
   const edges=[];
@@ -609,21 +664,24 @@ $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
       if(Math.hypot(raw[i][0]-raw[j][0],raw[i][1]-raw[j][1],raw[i][2]-raw[j][2])<1.15)
         edges.push([i,j]);
 
-  const stars=Array.from({length:36},(_,i)=>({
-    x:Math.sin(i*12.9898)*1.8,
-    y:Math.cos(i*78.233)*1.8,
-    z:Math.sin(i*39.425)*1.8
+  const nodes=Array.from({length:40},(_,i)=>({
+    x:Math.sin(i*12.9898)*1.9,
+    y:Math.cos(i*78.233)*1.9,
+    z:Math.sin(i*39.425)*1.9
   }));
 
-  let ang=0;
+  let idle=0;
   function frame(){
-    ang+=0.0032;
+    idle+=0.0022;
     ctx.clearRect(0,0,w,h);
-    const rx=ang*.7+my*.6+sc;
-    const ry=ang+mx*.8;
-    const cx=w*(window.innerWidth>820?.74:.5);
-    const cy=h*(window.innerWidth>820?.44:.34);
-    const rad=Math.min(w,h)*(window.innerWidth>820?.24:.3);
+
+    /* Scroll foiziga qarab 3D burchak, pozitsiya va kattalik (xuddi interaktiv 3D sahna) */
+    const rx=idle*.55 + scrollP*Math.PI*2.2 + my*.55;
+    const ry=idle*.85 + scrollP*Math.PI*3.4 + mx*.75;
+    const cx=w*(window.innerWidth>820 ? .74 - scrollP*.24 : .5);
+    const cy=h*(window.innerWidth>820 ? .42 + Math.sin(scrollP*Math.PI)*.14 : .34 + scrollP*.12);
+    const scaleBoost=1 + Math.sin(scrollP*Math.PI)*.24;
+    const rad=Math.min(w,h)*(window.innerWidth>820 ? .23 : .29)*scaleBoost;
 
     const proj=([x,y,z])=>{
       const y1=y*Math.cos(rx)-z*Math.sin(rx);
@@ -635,11 +693,11 @@ $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
     };
 
     const pts=raw.map(proj);
-    ctx.lineWidth=1.1*dpr;
+    ctx.lineWidth=1.15*dpr;
     for(const [a,b] of edges){
       const p1=pts[a],p2=pts[b];
-      const alpha=Math.max(.06,(.34-(p1[2]+p2[2])*.11));
-      ctx.strokeStyle=`rgba(143,180,255,${alpha.toFixed(3)})`;
+      const alpha=Math.max(.07,(.36-(p1[2]+p2[2])*.11));
+      ctx.strokeStyle=`rgba(120,169,255,${alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.moveTo(p1[0],p1[1]);
       ctx.lineTo(p2[0],p2[1]);
@@ -647,18 +705,19 @@ $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
     }
 
     for(const p of pts){
-      const alpha=Math.max(.18,.68-p[2]*.25);
+      const alpha=Math.max(.2,.72-p[2]*.24);
       ctx.fillStyle=`rgba(255,181,71,${alpha.toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(p[0],p[1],2.4*dpr,0,Math.PI*2);
+      ctx.arc(p[0],p[1],2.5*dpr,0,Math.PI*2);
       ctx.fill();
     }
 
-    for(const s of stars){
-      const p=proj([s.x,s.y,s.z]);
-      ctx.fillStyle="rgba(255,255,255,0.16)";
-      ctx.fillRect(p[0],p[1],1.6*dpr,1.6*dpr);
+    for(const n of nodes){
+      const p=proj([n.x,n.y,n.z]);
+      ctx.fillStyle="rgba(255,255,255,0.18)";
+      ctx.fillRect(p[0],p[1],1.7*dpr,1.7*dpr);
     }
+
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
