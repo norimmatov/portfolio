@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b18">
-<title>aidevmaster — Norimmatov Umidjon | 3D Portfolio</title>
+<meta name="theme-color" content="#070e22">
+<title>aidevmaster — Norimmatov Umidjon | Qishki 3D Portfolio</title>
 <meta name="description" content="aidevmaster (aidevmaster.uz) — Norimmatov Umidjon (@manfreyh). Telegram botlar, Mini App, veb-saytlar va AI loyihalar yaratish xizmati.">
 <meta name="keywords" content="aidevmaster, aidevmaster.uz, Norimmatov Umidjon, manfreyh, telegram bot yaratish, mini app, veb sayt, AI dasturchi">
 <link rel="canonical" href="https://aidevmaster.uz/">
@@ -15,14 +15,14 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0f1f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffb547' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='28' fill='%23ffb547'%3EAD%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#070b18;
-  --c:#101730;
-  --bd:rgba(255,255,255,.15);
-  --tx:#eef2ff;
-  --mu:#9aa5c7;
+  --bg:#070e22;
+  --c:#101a38;
+  --bd:rgba(255,255,255,.16);
+  --tx:#f2f6ff;
+  --mu:#a7b4d6;
   --a:#ffb547;
-  --b:#78a9ff;
-  --gl-hi:rgba(255,255,255,.34);
+  --b:#89b8ff;
+  --gl-hi:rgba(255,255,255,.36);
   --gl-sh:rgba(0,0,0,.65);
   --sp:0;
   color-scheme:dark;
@@ -32,14 +32,14 @@ html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100
 body{
   position:relative;
   font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:radial-gradient(circle at 50% 0%,#101938 0%,#070b18 65%);
+  background:radial-gradient(circle at 50% -10%,#15254d 0%,#091229 52%,#060b19 100%);
   color:var(--tx);
   overflow-x:hidden;
   overflow-x:clip;
   padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-tap-highlight-color:transparent;
 }
-/* Scroll-driven 3D Canvas */
+/* 3D + Qor yog'ish Canvas */
 #bg3d{
   position:fixed;
   inset:0;
@@ -48,6 +48,7 @@ body{
   z-index:-2;
   pointer-events:none;
 }
+/* Yangi yil qishki osmon nurlari va ertaknamo ufq */
 body::before{
   content:"";
   position:fixed;
@@ -55,19 +56,52 @@ body::before{
   z-index:-3;
   pointer-events:none;
   background:
-    radial-gradient(480px 360px at calc(14% + var(--sp) * 35%) calc(18% + var(--sp) * 25%),rgba(255,181,71,.22),transparent 70%),
-    radial-gradient(520px 380px at calc(86% - var(--sp) * 35%) calc(24% + var(--sp) * 30%),rgba(120,169,255,.24),transparent 70%),
-    radial-gradient(460px 360px at 50% calc(86% - var(--sp) * 25%),rgba(110,231,255,.13),transparent 72%);
-  transition:background .15s linear;
+    radial-gradient(520px 360px at calc(16% + var(--sp) * 28%) 16%,rgba(255,193,94,.2),transparent 72%),
+    radial-gradient(560px 400px at calc(84% - var(--sp) * 28%) 22%,rgba(137,184,255,.24),transparent 72%),
+    radial-gradient(700px 320px at 50% 100%,rgba(175,214,255,.14),transparent 75%);
 }
-/* Sahifa oxiriga yetganda yoqimli yorug'lik chaqnashi */
+/* Pastki qismda yumshoq qorli ufq nuri */
+body::after{
+  content:"";
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:140px;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to top,rgba(218,234,255,.11),rgba(137,184,255,.04) 55%,transparent);
+}
+
+/* Kursor ortidan yuruvchi quvnoq qor odamcha */
+#snowbuddy{
+  position:fixed;
+  left:0;
+  top:0;
+  width:64px;
+  height:78px;
+  z-index:30;
+  pointer-events:none;
+  transform:translate3d(-120px,-120px,0);
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(185,220,255,.28));
+  will-change:transform;
+}
+.buddy-body{
+  transform-origin:32px 66px;
+  animation:wobble 2.4s ease-in-out infinite;
+}
+@keyframes wobble{
+  0%,100%{transform:rotate(-3deg) translateY(0)}
+  50%{transform:rotate(3deg) translateY(-3px)}
+}
+
 .pulse-overlay{
   position:fixed;
   inset:0;
   z-index:15;
   pointer-events:none;
   opacity:0;
-  background:radial-gradient(circle at 50% 50%,rgba(255,181,71,.18),rgba(120,169,255,.1) 45%,transparent 72%);
+  background:radial-gradient(circle at 50% 50%,rgba(255,181,71,.18),rgba(137,184,255,.12) 45%,transparent 72%);
   transition:opacity .7s ease;
 }
 .pulse-overlay.show{opacity:1}
@@ -85,7 +119,7 @@ h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--bd
 
 /* Liquid Glass + 3D qatlam */
 .glass{
-  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03));
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
   -webkit-backdrop-filter:blur(18px) saturate(160%);
   backdrop-filter:blur(18px) saturate(160%);
   border:1px solid var(--bd);
@@ -100,7 +134,7 @@ header{
   position:sticky;
   top:0;
   z-index:20;
-  background:linear-gradient(180deg,rgba(14,21,46,.78),rgba(7,11,24,.68));
+  background:linear-gradient(180deg,rgba(14,23,52,.8),rgba(7,14,34,.7));
   -webkit-backdrop-filter:blur(22px) saturate(165%);
   backdrop-filter:blur(22px) saturate(165%);
   border-bottom:1px solid var(--bd);
@@ -124,12 +158,11 @@ header{
 .lg button[aria-pressed=true]{background:linear-gradient(155deg,rgba(255,205,115,.96),rgba(255,165,40,.86));color:#1a1204;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 16px -6px rgba(255,181,71,.6)}
 .bg{display:grid;place-content:center;width:44px;height:44px;border-radius:12px}
 .bg i{display:block;width:18px;height:2px;margin:3px 0;background:currentColor;border-radius:2px}
-.nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;padding:6px 20px 14px;background:rgba(10,15,34,.94);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border-bottom:1px solid var(--bd)}
+.nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;padding:6px 20px 14px;background:rgba(10,18,40,.95);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border-bottom:1px solid var(--bd)}
 .nav.o{display:flex;animation:up .3s backwards}
 .nav a{display:flex;align-items:center;min-height:52px;font-weight:600;border-bottom:1px solid var(--bd)}
 .nav a:last-child{border:0}
 
-/* Scroll sahna holati (kichik shisha ko'rsatkich) */
 .scroll-badge{
   display:inline-flex;
   align-items:center;
@@ -180,7 +213,7 @@ header{
   inset:-16px;
   z-index:-2;
   border-radius:999px 999px 28px 28px;
-  background:radial-gradient(circle,rgba(255,181,71,.35),rgba(120,169,255,.15) 60%,transparent 75%);
+  background:radial-gradient(circle,rgba(255,181,71,.32),rgba(137,184,255,.18) 60%,transparent 75%);
   filter:blur(34px);
   transform:translateZ(-30px);
   animation:fl 7s ease-in-out infinite;
@@ -199,7 +232,7 @@ header{
   position:absolute;
   inset:-18px;
   border-radius:50%;
-  border:1px dashed rgba(120,169,255,.35);
+  border:1px dashed rgba(137,184,255,.38);
   transform:rotateX(68deg) rotateY(-14deg) translateZ(10px);
   pointer-events:none;
   animation:spin3d 18s linear infinite;
@@ -216,7 +249,7 @@ header{
 }
 .vi svg,.vi img{position:absolute;inset:0;width:100%;height:100%}
 .vi img{object-fit:cover;object-position:var(--pos,50% 15%)}
-.vi::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(7,11,24,.92),transparent 46%),radial-gradient(110% 80% at 50% 28%,transparent 52%,rgba(7,11,24,.72))}
+.vi::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(7,14,34,.92),transparent 46%),radial-gradient(110% 80% at 50% 28%,transparent 52%,rgba(7,14,34,.72))}
 .vi figcaption{
   position:absolute;
   z-index:1;
@@ -280,7 +313,7 @@ h1{font-size:clamp(2.3rem,10.5vw,4rem);margin:2px 0 8px;text-shadow:0 8px 28px r
 .k{font-size:.85rem;color:var(--a);font-weight:600;transform:translateZ(10px)}
 .card p,.tags,.plan ul{transform:translateZ(8px)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:.8rem;padding:3px 10px;border-radius:99px;background:rgba(120,169,255,.15);border:1px solid rgba(120,169,255,.22);color:#c7daff}
+.tags span{font-size:.8rem;padding:3px 10px;border-radius:99px;background:rgba(137,184,255,.15);border:1px solid rgba(137,184,255,.22);color:#cde0ff}
 .go{margin-top:auto;padding-top:4px;color:var(--a);transform:translateZ(12px)}
 .pr{font-size:1.5rem;font-weight:700;color:var(--a);font-family:Georgia,serif;transform:translateZ(14px)}
 .plan ul{list-style:none;padding:0;display:grid;gap:6px;color:var(--mu);font-size:.95rem;margin-bottom:6px}
@@ -300,12 +333,13 @@ h1{font-size:clamp(2.3rem,10.5vw,4rem);margin:2px 0 8px;text-shadow:0 8px 28px r
 #links{display:flex;flex-wrap:wrap;gap:10px}
 .fm{display:grid;gap:14px;padding:22px;border-radius:20px}
 label{display:grid;gap:6px;font-size:.9rem;color:var(--mu)}
-select,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(7,11,24,.72);color:var(--tx);font:inherit;font-size:16px}
+select,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(7,14,34,.75);color:var(--tx);font:inherit;font-size:16px}
 textarea{min-height:96px;resize:vertical}
 footer{padding:26px 0 34px;color:var(--mu);text-align:center;font-size:.9rem;border-top:1px solid var(--bd)}
 
 @media(max-width:420px){
   .card,.fm,.tl li{backdrop-filter:blur(12px) saturate(135%);-webkit-backdrop-filter:blur(12px) saturate(135%)}
+  #snowbuddy{width:54px;height:66px}
 }
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @keyframes fl{50%{transform:translateY(-8px) translateZ(-30px)}}
@@ -328,13 +362,39 @@ footer{padding:26px 0 34px;color:var(--mu);text-align:center;font-size:.9rem;bor
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1}
-  #bg3d,.pulse-overlay{display:none}
+  #bg3d,.pulse-overlay,#snowbuddy{display:none}
 }
 </style>
 </head>
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
 <div class="pulse-overlay" id="pulse" aria-hidden="true"></div>
+
+<!-- Quvnoq qor odamcha kursor hamrohi -->
+<div id="snowbuddy" aria-hidden="true">
+  <svg class="buddy-body" viewBox="0 0 64 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Kichik shoxcha qo'llar -->
+    <path d="M16 47L7 40M10 42L6 36M11 43L5 45" stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M48 47L57 40M54 42L58 36M53 43L59 45" stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Pastki qor tana -->
+    <circle cx="32" cy="54" r="16" fill="#eef6ff" stroke="#b9d4f7" stroke-width="1.2"/>
+    <circle cx="32" cy="49" r="2.2" fill="#232c47"/>
+    <circle cx="32" cy="56" r="2.2" fill="#232c47"/>
+    <!-- Yuqori qor bosh -->
+    <circle cx="32" cy="27" r="13.5" fill="#f7fbff" stroke="#c7defa" stroke-width="1.2"/>
+    <!-- Tepasidagi kichik "soch" shoxchasi -->
+    <path d="M32 13.5V7.5M32 10.5L28.5 7.5M32 10.5L35.5 7.5" stroke="#8b5a2b" stroke-width="2" stroke-linecap="round"/>
+    <!-- Ko'zlar va tabassum -->
+    <circle cx="27.5" cy="24.5" r="2" fill="#182038"/>
+    <circle cx="36.5" cy="24.5" r="2" fill="#182038"/>
+    <circle cx="28.1" cy="23.9" r=".7" fill="#ffffff"/>
+    <circle cx="37.1" cy="23.9" r=".7" fill="#ffffff"/>
+    <!-- Sabzi burun -->
+    <path d="M32 27.5L42.5 29.8L32 31.6Z" fill="#ff8c24"/>
+    <!-- Quvnoq tabassum -->
+    <path d="M26.5 33.5C29.5 36.8 35.5 36.6 38.2 33.4" stroke="#182038" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</div>
 
 <header>
   <div class="w hd">
@@ -395,9 +455,9 @@ profile:{
     ru:"Разработчик · Telegram-боты, Mini App и веб-приложения"
   },
   about:{
-    uz:"Samarqandda yashayman va ishlayman. G‘oyalarni amaliy mahsulotlarga aylantiraman: Telegram botlar, Mini App’lar, veb-saytlar va AI integratsiyalar. Yuzim to‘liq ko‘rinmasligi mumkin, lekin qilgan ishlarim natijasi aniq va ishonchli.",
-    en:"Based in Samarkand, I turn ideas into working products: Telegram bots, Mini Apps, websites and AI integrations. My face is only half shown, while my delivered work speaks clearly.",
-    ru:"Живу и работаю в Самарканде. Воплощаю идеи в рабочие продукты: Telegram-боты, Mini App, сайты и AI-интеграции. Лицо видно лишь наполовину, а результаты говорят сами за себя."
+    uz:"Samarqandda yashayman va ishlayman. Qishki oqshom va Yangi yil shukuhida g‘oyalarni ishlaydigan mahsulotlarga aylantiraman: Telegram botlar, Mini App’lar, veb-saytlar va AI integratsiyalar.",
+    en:"Based in Samarkand, turning ideas into working products amid winter & New Year warmth: Telegram bots, Mini Apps, websites and AI integrations.",
+    ru:"Живу и работаю в Самарканде. Воплощаю идеи в рабочие продукты в атмосфере зимы и Нового года: Telegram-боты, Mini App, сайты и AI-интеграции."
   }
 },
 contact:{
@@ -498,8 +558,8 @@ ui:{
  work:{uz:"Loyihalar",en:"Projects",ru:"Проекты"},
  price:{uz:"Narxlar",en:"Pricing",ru:"Цены"},
  contact:{uz:"Aloqa",en:"Contact",ru:"Контакты"},
- hi:{uz:"Salom, men",en:"Hi, I’m",ru:"Привет, я"},
- sc_lbl:{uz:"3D sahna:",en:"3D scene:",ru:"3D сцена:"},
+ hi:{uz:"Yangi yil shukuhi · Salom, men",en:"Winter & New Year · Hi, I’m",ru:"Зимнее настроение · Привет, я"},
+ sc_lbl:{uz:"Qishki sahna:",en:"Winter scene:",ru:"Зимняя сцена:"},
  b1:{uz:"Loyihalarni ko‘rish",en:"View projects",ru:"Смотреть проекты"},
  b3:{uz:"Bog‘lanish",en:"Get in touch",ru:"Связаться"},
  f_all:{uz:"Barchasi",en:"All",ru:"Все"},
@@ -617,7 +677,7 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 render();first=false;
 $$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
 
-/* Scroll progress + 3D sahna boshqaruvi */
+/* Scroll progress */
 const pulse=$("#pulse");
 function updateScroll(){
   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
@@ -634,7 +694,33 @@ function updateScroll(){
 window.addEventListener("scroll",updateScroll,{passive:true});
 updateScroll();
 
-/* Scroll-driven 3D sahna (0% -> 100% bo'ylab buriladi va o'zgaradi) */
+/* Kursor ortidan silliq yuruvchi qor odamcha */
+(()=>{
+  const buddy=$("#snowbuddy");
+  if(!buddy||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  let tx=window.innerWidth*.72, ty=window.innerHeight*.35;
+  let cx=tx, cy=ty, prevX=tx;
+
+  const moveTarget=(x,y)=>{
+    tx=Math.min(window.innerWidth-36,Math.max(10,x+14));
+    ty=Math.min(window.innerHeight-40,Math.max(10,y+12));
+  };
+  window.addEventListener("pointermove",e=>moveTarget(e.clientX,e.clientY),{passive:true});
+  window.addEventListener("pointerdown",e=>moveTarget(e.clientX,e.clientY),{passive:true});
+
+  function step(){
+    cx+=(tx-cx)*.09;
+    cy+=(ty-cy)*.09;
+    const vx=cx-prevX;
+    prevX=cx;
+    const tilt=Math.max(-18,Math.min(18,vx*1.6));
+    buddy.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg)`;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+
+/* Qishki Yangi yil 3D sahna + Qor yog'ishi + Olis ertaknamo ufq */
 (()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cv=$("#bg3d"),ctx=cv.getContext("2d");
@@ -664,24 +750,61 @@ updateScroll();
       if(Math.hypot(raw[i][0]-raw[j][0],raw[i][1]-raw[j][1],raw[i][2]-raw[j][2])<1.15)
         edges.push([i,j]);
 
-  const nodes=Array.from({length:40},(_,i)=>({
-    x:Math.sin(i*12.9898)*1.9,
-    y:Math.cos(i*78.233)*1.9,
-    z:Math.sin(i*39.425)*1.9
+  /* Yog'ayotgan qor parchalari */
+  const flakeCount=window.innerWidth<600?55:95;
+  const flakes=Array.from({length:flakeCount},(_,i)=>({
+    x:((i*73)%100)/100,
+    y:((i*41)%100)/100,
+    r:1.2+((i*17)%30)/12,
+    sp:.18+((i*29)%25)/90,
+    sw:.4+((i*13)%20)/15,
+    ph:i*.8
   }));
 
-  let idle=0;
+  /* Pastki ufqda qorli tepaliklar va archalar silueti */
+  const trees=Array.from({length:18},(_,i)=>({
+    xp:(i+.5)/18,
+    sc:.65+((i*7)%5)*.14
+  }));
+
+  let t=0;
   function frame(){
-    idle+=0.0022;
+    t+=0.008;
     ctx.clearRect(0,0,w,h);
 
-    /* Scroll foiziga qarab 3D burchak, pozitsiya va kattalik (xuddi interaktiv 3D sahna) */
-    const rx=idle*.55 + scrollP*Math.PI*2.2 + my*.55;
-    const ry=idle*.85 + scrollP*Math.PI*3.4 + mx*.75;
+    /* 1. Olisdagi qishki ertak ufq + archalar */
+    const baseY=h*.96;
+    ctx.save();
+    ctx.fillStyle="rgba(165,204,255,0.065)";
+    ctx.beginPath();
+    ctx.moveTo(0,h);
+    ctx.lineTo(0,baseY-24*dpr);
+    ctx.quadraticCurveTo(w*.28,baseY-54*dpr,w*.56,baseY-22*dpr);
+    ctx.quadraticCurveTo(w*.8,baseY-4*dpr,w,baseY-28*dpr);
+    ctx.lineTo(w,h);
+    ctx.closePath();
+    ctx.fill();
+
+    for(const tr of trees){
+      const tx=tr.xp*w + mx*10*dpr;
+      const ty=baseY - 14*dpr;
+      const th=22*dpr*tr.sc;
+      ctx.fillStyle="rgba(180,215,255,0.085)";
+      ctx.beginPath();
+      ctx.moveTo(tx,ty-th);
+      ctx.lineTo(tx-th*.52,ty);
+      ctx.lineTo(tx+th*.52,ty);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    /* 2. Scroll-driven 3D shakl */
+    const rx=t*.22 + scrollP*Math.PI*2.2 + my*.55;
+    const ry=t*.34 + scrollP*Math.PI*3.4 + mx*.75;
     const cx=w*(window.innerWidth>820 ? .74 - scrollP*.24 : .5);
     const cy=h*(window.innerWidth>820 ? .42 + Math.sin(scrollP*Math.PI)*.14 : .34 + scrollP*.12);
-    const scaleBoost=1 + Math.sin(scrollP*Math.PI)*.24;
-    const rad=Math.min(w,h)*(window.innerWidth>820 ? .23 : .29)*scaleBoost;
+    const rad=Math.min(w,h)*(window.innerWidth>820 ? .22 : .28)*(1 + Math.sin(scrollP*Math.PI)*.2);
 
     const proj=([x,y,z])=>{
       const y1=y*Math.cos(rx)-z*Math.sin(rx);
@@ -693,29 +816,36 @@ updateScroll();
     };
 
     const pts=raw.map(proj);
-    ctx.lineWidth=1.15*dpr;
+    ctx.lineWidth=1.1*dpr;
     for(const [a,b] of edges){
       const p1=pts[a],p2=pts[b];
-      const alpha=Math.max(.07,(.36-(p1[2]+p2[2])*.11));
-      ctx.strokeStyle=`rgba(120,169,255,${alpha.toFixed(3)})`;
+      const alpha=Math.max(.06,(.32-(p1[2]+p2[2])*.1));
+      ctx.strokeStyle=`rgba(137,184,255,${alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.moveTo(p1[0],p1[1]);
       ctx.lineTo(p2[0],p2[1]);
       ctx.stroke();
     }
-
     for(const p of pts){
-      const alpha=Math.max(.2,.72-p[2]*.24);
+      const alpha=Math.max(.18,.68-p[2]*.24);
       ctx.fillStyle=`rgba(255,181,71,${alpha.toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(p[0],p[1],2.5*dpr,0,Math.PI*2);
+      ctx.arc(p[0],p[1],2.3*dpr,0,Math.PI*2);
       ctx.fill();
     }
 
-    for(const n of nodes){
-      const p=proj([n.x,n.y,n.z]);
-      ctx.fillStyle="rgba(255,255,255,0.18)";
-      ctx.fillRect(p[0],p[1],1.7*dpr,1.7*dpr);
+    /* 3. Yumshoq qor yog'ishi */
+    for(const f of flakes){
+      f.y+=f.sp*.0045;
+      if(f.y>1.04){f.y=-0.04;f.x=Math.random();}
+      const sway=Math.sin(t*1.6+f.ph)*f.sw*14*dpr + mx*18*dpr;
+      const fx=((f.x*w + sway)%w + w)%w;
+      const fy=f.y*h;
+      const radF=f.r*dpr;
+      ctx.fillStyle="rgba(235,246,255,0.72)";
+      ctx.beginPath();
+      ctx.arc(fx,fy,radF,0,Math.PI*2);
+      ctx.fill();
     }
 
     requestAnimationFrame(frame);
